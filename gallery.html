@@ -9,17 +9,95 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;}
+.gallery-card{margin:0;min-width:0;}
+.gallery-open{display:block;border-radius:8px;overflow:hidden;background:var(--bg-soft);border:1px solid var(--line);}
+.gallery-open img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;transition:transform .2s;}
+.gallery-open:hover img{transform:scale(1.025);}
+.gallery-open:focus-visible{outline:3px solid var(--accent);outline-offset:4px;}
+.gallery-card figcaption{padding:14px 2px 0;}
+.gallery-card time{font-size:12px;color:var(--muted);letter-spacing:.04em;}
+.gallery-card h2{font-size:16px;font-weight:600;margin-top:4px;}
+.gallery-viewer{border:0;border-radius:10px;padding:16px;background:#101923;color:white;max-width:94vw;max-height:94vh;margin:auto;}
+.gallery-viewer::backdrop{background:rgba(0,0,0,.8);}
+.gallery-viewer img{display:block;max-width:86vw;max-height:75vh;object-fit:contain;margin:auto;}
+.gallery-viewer button{display:block;margin:0 0 12px auto;background:white;color:#101923;border:0;border-radius:5px;padding:8px 16px;cursor:pointer;font:inherit;}
+.gallery-viewer p{margin:12px 0 0;font-size:14px;text-align:center;}
+@media(max-width:860px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.gallery-grid{grid-template-columns:1fr;gap:28px;}}
+@media(prefers-reduced-motion:reduce){.gallery-open img{transition:none;}}
+</style>
 </head>
 <body>
 <site-nav></site-nav>
 <header class="page-hero">
   <div class="page-hero-inner"><h1>Gallery</h1></div>
 </header>
-<main class="wrap" style="min-height:40vh;">
-  <div class="card"><p>No photos yet.</p></div>
+<main class="wrap">
+  <!-- Add a figure with data-date="YYYY-MM-DD"; newest photos are sorted first. -->
+  <div class="gallery-grid">
+    <figure class="gallery-card" data-date="2026-09-01">
+      <a href="images/gallery/2026-09-01-01.jpg" class="gallery-open" aria-label="View photo: Lab memories — 2026-09-01"><img src="images/gallery/2026-09-01-01.jpg" alt="Lab memories — 2026-09-01" width="4000" height="3000" loading="eager" decoding="async"></a>
+      <figcaption><time datetime="2026-09-01">2026.09.01</time><h2>Lab memories</h2></figcaption>
+    </figure>
+    <figure class="gallery-card" data-date="2026-02-20">
+      <a href="images/gallery/2026-02-20-02.jpeg" class="gallery-open" aria-label="View photo: Lab memories — 2026-02-20"><img src="images/gallery/2026-02-20-02.jpeg" alt="Lab memories — 2026-02-20" width="5712" height="4284" loading="eager" decoding="async"></a>
+      <figcaption><time datetime="2026-02-20">2026.02.20</time><h2>Lab memories</h2></figcaption>
+    </figure>
+    <figure class="gallery-card" data-date="2026-02-20">
+      <a href="images/gallery/2026-02-20-03.jpeg" class="gallery-open" aria-label="View photo: Lab memories — 2026-02-20"><img src="images/gallery/2026-02-20-03.jpeg" alt="Lab memories — 2026-02-20" width="5712" height="4284" loading="eager" decoding="async"></a>
+      <figcaption><time datetime="2026-02-20">2026.02.20</time><h2>Lab memories</h2></figcaption>
+    </figure>
+    <figure class="gallery-card" data-date="2026-02-10">
+      <a href="images/gallery/2026-02-10-04.jpeg" class="gallery-open" aria-label="View photo: Rest stop — 2026-02-10"><img src="images/gallery/2026-02-10-04.jpeg" alt="Rest stop — 2026-02-10" width="4000" height="3000" loading="lazy" decoding="async"></a>
+      <figcaption><time datetime="2026-02-10">2026.02.10</time><h2>Rest stop</h2></figcaption>
+    </figure>
+    <figure class="gallery-card" data-date="2026-02-10">
+      <a href="images/gallery/2026-02-10-05.jpeg" class="gallery-open" aria-label="View photo: Rest stop — 2026-02-10"><img src="images/gallery/2026-02-10-05.jpeg" alt="Rest stop — 2026-02-10" width="4000" height="2252" loading="lazy" decoding="async"></a>
+      <figcaption><time datetime="2026-02-10">2026.02.10</time><h2>Rest stop</h2></figcaption>
+    </figure>
+    <figure class="gallery-card" data-date="2026-02-09">
+      <a href="images/gallery/2026-02-09-06.jpeg" class="gallery-open" aria-label="View photo: Lunch in Hongcheon — 2026-02-09"><img src="images/gallery/2026-02-09-06.jpeg" alt="Lunch in Hongcheon — 2026-02-09" width="4000" height="3000" loading="lazy" decoding="async"></a>
+      <figcaption><time datetime="2026-02-09">2026.02.09</time><h2>Lunch in Hongcheon</h2></figcaption>
+    </figure>
+    <figure class="gallery-card" data-date="2026-02-09">
+      <a href="images/gallery/2026-02-09-07.jpeg" class="gallery-open" aria-label="View photo: Dinner in Hongcheon — 2026-02-09"><img src="images/gallery/2026-02-09-07.jpeg" alt="Dinner in Hongcheon — 2026-02-09" width="4000" height="2252" loading="lazy" decoding="async"></a>
+      <figcaption><time datetime="2026-02-09">2026.02.09</time><h2>Dinner in Hongcheon</h2></figcaption>
+    </figure>
+    <figure class="gallery-card" data-date="2026-01-30">
+      <a href="images/gallery/2026-01-30-08.jpeg" class="gallery-open" aria-label="View photo: Lab dinner — 2026-01-30"><img src="images/gallery/2026-01-30-08.jpeg" alt="Lab dinner — 2026-01-30" width="4000" height="3000" loading="lazy" decoding="async"></a>
+      <figcaption><time datetime="2026-01-30">2026.01.30</time><h2>Lab dinner</h2></figcaption>
+    </figure>
+    <figure class="gallery-card" data-date="2025-03-17">
+      <a href="images/gallery/2025-03-17-09.jpeg" class="gallery-open" aria-label="View photo: Lab dinner — 2025-03-17"><img src="images/gallery/2025-03-17-09.jpeg" alt="Lab dinner — 2025-03-17" width="1008" height="756" loading="lazy" decoding="async"></a>
+      <figcaption><time datetime="2025-03-17">2025.03.17</time><h2>Lab dinner</h2></figcaption>
+    </figure>
+  </div>
 </main>
+<dialog class="gallery-viewer" aria-label="Photo viewer"><button type="button" autofocus>Close</button><img alt=""><p></p></dialog>
 <site-footer></site-footer>
 <script src="assets/layout.js" defer></script>
 <script src="assets/main.js" defer></script>
+<script>
+(() => {
+  const grid = document.querySelector('.gallery-grid');
+  [...grid.children].sort((a,b) => b.dataset.date.localeCompare(a.dataset.date)).forEach(card => grid.append(card));
+  const viewer = document.querySelector('.gallery-viewer');
+  if (typeof viewer.showModal !== 'function') return;
+  const photo = viewer.querySelector('img');
+  grid.addEventListener('click', event => {
+    const link = event.target.closest('.gallery-open');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    photo.src = link.href;
+    photo.alt = link.querySelector('img').alt;
+    viewer.querySelector('p').textContent = photo.alt;
+    viewer.showModal();
+  });
+  viewer.querySelector('button').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+})();
+</script>
 </body>
 </html>
