@@ -27,6 +27,12 @@
 @media(max-width:860px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:520px){.gallery-grid{grid-template-columns:1fr;gap:28px;}}
 @media(prefers-reduced-motion:reduce){.gallery-open img{transition:none;}}
+.gallery-open{position:relative;}
+.album-badge{position:absolute;right:12px;bottom:12px;background:rgba(16,25,35,.85);color:white;border-radius:20px;padding:5px 12px;font-size:12px;}
+.album-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:14px;}
+.album-controls[hidden]{display:none;}
+.album-controls button{margin:0;}
+.album-controls button:disabled{opacity:.4;cursor:default;}
 </style>
 </head>
 <body>
@@ -37,6 +43,11 @@
 <main class="wrap">
   <!-- Add a figure with data-date="YYYY-MM-DD"; newest photos are sorted first. -->
   <div class="gallery-grid">
+    <figure class="gallery-card" data-date="2026-11-13" data-album="[{&quot;src&quot;: &quot;images/gallery/Korea%20BioChip%20Society/KakaoTalk_20261203_122435175.jpg&quot;, &quot;alt&quot;: &quot;Korea BioChip Society \u2014 2026-11-13 \u2014 Photo 1&quot;}, {&quot;src&quot;: &quot;images/gallery/Korea%20BioChip%20Society/KakaoTalk_20261203_122435175_01.jpg&quot;, &quot;alt&quot;: &quot;Korea BioChip Society \u2014 2026-11-13 \u2014 Photo 2&quot;}, {&quot;src&quot;: &quot;images/gallery/Korea%20BioChip%20Society/KakaoTalk_20261203_122435175_02.jpg&quot;, &quot;alt&quot;: &quot;Korea BioChip Society \u2014 2026-11-13 \u2014 Photo 3&quot;}, {&quot;src&quot;: &quot;images/gallery/Korea%20BioChip%20Society/KakaoTalk_20261203_122435175_03.jpg&quot;, &quot;alt&quot;: &quot;Korea BioChip Society \u2014 2026-11-13 \u2014 Photo 4&quot;}, {&quot;src&quot;: &quot;images/gallery/Korea%20BioChip%20Society/KakaoTalk_20261203_122435175_04.jpg&quot;, &quot;alt&quot;: &quot;Korea BioChip Society \u2014 2026-11-13 \u2014 Photo 5&quot;}]">
+      <a href="images/gallery/Korea%20BioChip%20Society/KakaoTalk_20261203_122435175.jpg" class="gallery-open" aria-label="Open Korea BioChip Society album, 5 photos"><img src="images/gallery/Korea%20BioChip%20Society/KakaoTalk_20261203_122435175.jpg" alt="Korea BioChip Society — 2026-11-13" width="5712" height="4284" loading="eager" decoding="async"><span class="album-badge">5 photos</span></a>
+      <figcaption><time datetime="2026-11-13">2026.11.13</time><h2>Korea BioChip Society</h2></figcaption>
+    </figure>
+
     <figure class="gallery-card" data-date="2026-09-01">
       <a href="images/gallery/2026-09-01-01.jpg" class="gallery-open" aria-label="View photo: Lab memories — 2026-09-01"><img src="images/gallery/2026-09-01-01.jpg" alt="Lab memories — 2026-09-01" width="4000" height="3000" loading="eager" decoding="async"></a>
       <figcaption><time datetime="2026-09-01">2026.09.01</time><h2>NABI group picture</h2></figcaption>
@@ -75,7 +86,7 @@
     </figure>
   </div>
 </main>
-<dialog class="gallery-viewer" aria-label="Photo viewer"><button type="button" autofocus>Close</button><img alt=""><p></p></dialog>
+<dialog class="gallery-viewer" aria-label="Photo viewer"><button type="button" class="viewer-close" autofocus>Close</button><img alt=""><p aria-live="polite"></p><div class="album-controls" hidden><button type="button" class="album-prev" aria-label="Previous photo">← Previous</button><span class="album-counter" aria-live="polite"></span><button type="button" class="album-next" aria-label="Next photo">Next →</button></div></dialog>
 <site-footer></site-footer>
 <script src="assets/layout.js" defer></script>
 <script src="assets/main.js" defer></script>
@@ -86,16 +97,41 @@
   const viewer = document.querySelector('.gallery-viewer');
   if (typeof viewer.showModal !== 'function') return;
   const photo = viewer.querySelector('img');
+  const controls = viewer.querySelector('.album-controls');
+  const previous = viewer.querySelector('.album-prev');
+  const next = viewer.querySelector('.album-next');
+  let photos = [], current = 0;
+  function render() {
+    photo.src = photos[current].src;
+    photo.alt = photos[current].alt;
+    viewer.querySelector('p').textContent = photo.alt;
+    controls.hidden = photos.length < 2;
+    viewer.querySelector('.album-counter').textContent = `${current + 1} / ${photos.length}`;
+    previous.disabled = current === 0;
+    next.disabled = current === photos.length - 1;
+  }
+  function step(delta) {
+    current = Math.max(0, Math.min(photos.length - 1, current + delta));
+    render();
+  }
   grid.addEventListener('click', event => {
     const link = event.target.closest('.gallery-open');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    photo.src = link.href;
-    photo.alt = link.querySelector('img').alt;
-    viewer.querySelector('p').textContent = photo.alt;
+    const card = link.closest('.gallery-card');
+    photos = card.dataset.album ? JSON.parse(card.dataset.album) : [{src:link.href, alt:card.querySelector('h2').textContent + ' — ' + card.dataset.date}];
+    current = 0;
+    render();
     viewer.showModal();
   });
-  viewer.querySelector('button').addEventListener('click', () => viewer.close());
+  previous.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault(); step(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
 })();
 </script>
